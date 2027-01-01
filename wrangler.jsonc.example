@@ -1,0 +1,21 @@
+{
+  "name": "kodoku-gurume",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  // Access の内側にない確認用URLは作らない
+  "preview_urls": false,
+  // 静的ファイルも含めて必ず Worker(=ログイン確認)を通す
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "kodoku-gurume", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" }
+  ],
+  "r2_buckets": [{ "binding": "PHOTOS", "bucket_name": "kodoku-gurume-photos" }],
+  // 毎日、古くなった位置情報を取り直す
+  "triggers": { "crons": ["0 18 * * *"] },
+  "vars": {
+    "ACCESS_TEAM_DOMAIN": "",
+    "ACCESS_AUD": "",
+    "GOOGLE_MAP_ID": "DEMO_MAP_ID"
+  },
+  "observability": { "enabled": true }
+}
