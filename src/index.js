@@ -74,7 +74,7 @@ async function api(request, env, me, path) {
     await env.DB.prepare("UPDATE users SET name=? WHERE id=?").bind(name, me.id).run();
     return json({ name });
   }
-  // 家族全員と、その訪問履歴(巡礼帖)
+  // 家族全員と、その訪問履歴(巡礼帳)
   if (method === "GET" && path === "/api/family") {
     const [members, visits] = await env.DB.batch([
       env.DB.prepare("SELECT id, name FROM users ORDER BY name"),

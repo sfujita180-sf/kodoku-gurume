@@ -1,11 +1,11 @@
-# ひとり飯 巡礼帖
+# 孤独のグルメ 巡礼帳
 
 ドラマ『孤独のグルメ』に登場した店を、家族や仲間でめぐるためのアプリです。
 **非公式のファンプロジェクト**で、テレビ局・原作者・出演者・各店舗とは関係ありません。
 
-| 一覧とシーズン切り替え | 行った記録 | 巡礼帖 |
+| 一覧とシーズン切り替え | 行った記録 | 巡礼帳 |
 |---|---|---|
-| <img src="docs/list.png" width="240" alt="一覧"> | <img src="docs/record.png" width="240" alt="記録"> | <img src="docs/book.png" width="240" alt="巡礼帖"> |
+| <img src="docs/list.png" width="240" alt="一覧"> | <img src="docs/record.png" width="240" alt="記録"> | <img src="docs/book.png" width="240" alt="巡礼帳"> |
 
 画面の名前と記録はすべて架空のデモデータです。
 
@@ -50,7 +50,7 @@ Node.js 22.13 以上、Python 3、Cloudflare アカウント(R2 を有効化)、
 6. `npm run db:remote && npm run deploy`
 7. この Worker の Cloudflare Access を有効化し、使う人のメールアドレスだけを許可する
 8. Access の team domain と AUD を `wrangler.jsonc` に書いて再デプロイし、管理者のアドレスを `npx wrangler secret put ADMIN_EMAILS` で登録する
-9. 管理者でログインし、巡礼帖の「店の位置情報を取得する」を押す
+9. 管理者でログインし、巡礼帳の「店の位置情報を取得する」を押す
 
 手順 8 が終わるまで、アプリは誰も通しません。
 

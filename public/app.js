@@ -478,7 +478,7 @@ async function openRecord(s, done) {
   modal.showModal();
 }
 
-/* ---------- 巡礼帖 ---------- */
+/* ---------- 巡礼帳 ---------- */
 async function paintBook() {
   const family = await api("/api/family");
   const log = family.visits.filter((v) => v.user_id === me.id);
@@ -494,7 +494,7 @@ async function paintBook() {
     el("div", { className: "cover" },
       el("div", { className: "ring", style: `--p:${pct}%` }, el("div", {}, String(visited.length), el("small", {}, `/ ${shops.length} 軒`))),
       el("div", {},
-        el("h1", {}, `${me.name} の`, el("br"), "巡礼帖"),
+        el("h1", {}, `${me.name} の`, el("br"), "巡礼帳"),
         el("button", { type: "button", onclick: guard(async () => {
           const name = prompt("表示名", me.name);
           if (name?.trim()) { me.name = (await api("/api/me", "PUT", { name })).name; await paintBook(); }
@@ -598,7 +598,7 @@ async function load() {
 }
 
 guard(async () => {
-  const tabs = { map: "地図", list: "一覧", book: "巡礼帖" };
+  const tabs = { map: "地図", list: "一覧", book: "巡礼帳" };
   for (const b of $("tabs").children) {
     b.type = "button";
     b.append(icon(b.dataset.view), tabs[b.dataset.view]);
